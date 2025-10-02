@@ -1,0 +1,14 @@
+services:
+  iplass:
+    image: iplass/iplass-standalone
+    ports:
+      - "8080:8080"
+    environment:
+      - IPLASS_TENANT_ADMIN_PASSWORD=${IPLASS_TENANT_ADMIN_PASSWORD}
+    volumes:
+      - iplass_home:/var/lib/iplass
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  iplass_home:
+  mysql_data:
